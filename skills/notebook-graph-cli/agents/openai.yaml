@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notebook Graph CLI"
+  short_description: "Read and write notebook graph data via CLI"
+  default_prompt: "Use $notebook-graph-cli to inspect and update my notebook graph."

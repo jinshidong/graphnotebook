@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+NOTEBOOK_ROOT="${NOTEBOOK_ROOT:-/home/shidongjin/notebook}"
+BACKEND_DIR="$NOTEBOOK_ROOT/backend"
+VENV_ACTIVATE="$NOTEBOOK_ROOT/.venv/bin/activate"
+
+if [[ ! -d "$BACKEND_DIR" ]]; then
+  echo "notebook-cli: backend directory not found: $BACKEND_DIR" >&2
+  exit 1
+fi
+
+if [[ -f "$VENV_ACTIVATE" ]]; then
+  # shellcheck disable=SC1090
+  source "$VENV_ACTIVATE"
+fi
+
+cd "$BACKEND_DIR"
+exec python -m app.cli "$@"
